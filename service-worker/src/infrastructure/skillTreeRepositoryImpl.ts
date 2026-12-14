@@ -56,7 +56,7 @@ export class SkillTreeRepositoryImpl implements SkillTreeRepository {
   }
 
   async saveTree(treeId: string, incoming: Partial<SwSkillTree>): Promise<SwSkillTree> {
-    const normalizedIncoming = this.normalizeTree(incoming as SwSkillTree)
+    const normalizedIncoming = this.normalizeTree(incoming)
     const stored = await readJsonFile<SwSkillTree | null>([TREE_DIR, `${treeId}.json`], null)
     const merged = mergeByUpdatedAt(normalizedIncoming, stored ? this.normalizeTree(stored, normalizedIncoming) : null)
     await writeJsonFile([TREE_DIR, `${treeId}.json`], merged)
@@ -78,7 +78,7 @@ export class SkillTreeRepositoryImpl implements SkillTreeRepository {
   }
 
   async importTree(treeId: string, tree: Partial<SwSkillTree>): Promise<SwSkillTree> {
-    const normalized = this.normalizeTree(tree as SwSkillTree)
+    const normalized = this.normalizeTree(tree)
     await writeJsonFile([TREE_DIR, `${treeId}.json`], normalized)
     return normalized
   }
@@ -114,7 +114,7 @@ export class SkillTreeRepositoryImpl implements SkillTreeRepository {
           const file = await (handle as FileSystemFileHandle).getFile()
           const content = await file.text()
           const parsed = JSON.parse(content) as Partial<SwSkillTree>
-          const normalized = this.normalizeTree(parsed as SwSkillTree)
+          const normalized = this.normalizeTree(parsed)
           items.push({
             id: normalized.id,
             name: normalized.name,

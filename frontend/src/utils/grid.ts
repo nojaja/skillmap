@@ -45,14 +45,9 @@ export const distance = (x1: number, y1: number, x2: number, y2: number): number
 export const nearestPoint = (x: number, y: number, candidates: Array<{ x: number; y: number }>): { x: number; y: number } | null => {
   if (candidates.length === 0) return null
 
-  const closest = candidates.reduce<{ x: number; y: number; d: number } | null>((current, point) => {
-    const d = distance(x, y, point.x, point.y)
-    if (!current || d < current.d) {
-      return { ...point, d }
-    }
-    return current
-  }, null as { x: number; y: number; d: number } | null)
+  const closest = candidates.reduce((best, point) =>
+    distance(x, y, point.x, point.y) < distance(x, y, best.x, best.y) ? point : best,
+  )
 
-  if (!closest) return null
   return { x: closest.x, y: closest.y }
 }

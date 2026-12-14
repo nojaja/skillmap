@@ -20,4 +20,12 @@ describe('grid utilities', () => {
     expect(nearestPoint(6, 4, candidates)).toEqual({ x: 5, y: 5 })
     expect(nearestPoint(0, 0, [])).toBeNull()
   })
+
+  it('nearestPoint: 同距離なら先の候補を返し、余分なプロパティは含めない', () => {
+    const candidates = [
+      { x: 10, y: 0, id: 'a' },
+      { x: -10, y: 0, id: 'b' },
+    ]
+    expect(nearestPoint(0, 0, candidates)).toEqual({ x: 10, y: 0 })
+  })
 })
